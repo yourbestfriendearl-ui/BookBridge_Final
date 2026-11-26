@@ -1,0 +1,5 @@
+Default: local embedded H2 file at ./data/bookbridge.mv.db
+Optional environment: APP_DB_URL, APP_DB_USER, APP_DB_PASSWORD
+Default local user: sa; empty password for the local coursework database.
+Do not commit real credentials. Do not expose the H2 database over the network.
+Changing database engines requires a matching driver and SQL dialect/DAO review.

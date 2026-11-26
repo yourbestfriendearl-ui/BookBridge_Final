@@ -1,0 +1,5 @@
+H2 2.3.232 JDBC driver. Run setup-driver.bat (Windows) or sh setup-driver.sh (Linux/macOS).
+Official artifact: https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar
+License: MPL 2.0 or EPL 1.0 (dual licensed by H2). See https://h2database.com/html/license.html.
+The driver binary could not be downloaded in the build environment (HTTP 403); it is NOT bundled in this ZIP.
+This database choice has not been confirmed as the instructor-approved driver.

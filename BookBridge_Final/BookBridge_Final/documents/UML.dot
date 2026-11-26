@@ -1,0 +1,16 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.30",ranksep="0.50"]; node [shape=box,style="rounded,filled",fillcolor="#ecf4f6",color="#537787",fontname="Helvetica",fontsize=11,margin="0.14,0.10"]; edge [fontname="Helvetica",fontsize=9,color="#537787"];
+
+    service [label="LibraryService\nissueLoan / returnBook\nreserveBook / cancelReservation\nprocessNextReservation / snapshot"];
+    book [label="LibraryBook (record)\nISBN, title, author, status"];
+    member [label="Member (record)\nID, name, membership type"];
+    loan [label="LoanRecord (record)\nissue/due/return dates\nsaved dailyFineRate"];
+    reservation [label="Reservation (record)\nsequence ID, ISBN, member, days"];
+    policy [label="CirculationPolicy\nEnumMap<MembershipType, MembershipPolicy>"];
+    snapshot [label="StateSnapshot (record)\ndefensive immutable collections"];
+    gateway [label="BorrowRequestGateway\nrequest assessment + fee quote"];
+    service -> book [label="Map by ISBN"];service -> member [label="Map by ID"];service -> loan [label="active Map + history List"];service -> reservation [label="FIFO Queue"];
+    service -> policy [label="applies"];service -> snapshot [label="returns"];gateway -> service [label="calls"];
+    {rank=same;book;member;loan;reservation;}
+    book -> policy [style=invis];member -> snapshot [style=invis];
+  
+}

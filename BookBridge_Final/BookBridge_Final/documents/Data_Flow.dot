@@ -1,0 +1,12 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.30",ranksep="0.50"]; node [shape=box,style="rounded,filled",fillcolor="#ecf4f6",color="#537787",fontname="Helvetica",fontsize=11,margin="0.14,0.10"]; edge [fontname="Helvetica",fontsize=9,color="#537787"];
+
+   edt [label="EDT\nCapture input, disable controls"];
+   load [label="Worker + DAO\nBegin transaction, lock metadata\nLoad committed rows into service"];
+   validate [label="Service\nValidate operation and invariants",shape=diamond];
+   save [label="DAO\nWrite rows, check affected counts\nCheck interruption, commit"];
+   render [label="EDT done()\nDisplay committed snapshot\nEnable controls"];
+   recover [label="Rollback on failure\nPreserve original cause\nClear stale view, show recovery message"];
+   edt -> load;load -> validate;validate -> save [label="valid"];save -> render [label="commit succeeds"];
+   load -> recover [label="load failure"];validate -> recover [label="rejected"];save -> recover [label="SQL error / interrupted"];
+  
+}

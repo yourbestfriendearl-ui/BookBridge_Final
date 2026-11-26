@@ -1,0 +1,12 @@
+digraph G { graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.30",ranksep="0.50"]; node [shape=box,style="rounded,filled",fillcolor="#ecf4f6",color="#537787",fontname="Helvetica",fontsize=11,margin="0.14,0.10"]; edge [fontname="Helvetica",fontsize=9,color="#537787"];
+
+   ui [label="bookbridge.ui.BookWindow\nEDT inputs and JTable views"];
+   baseui [label="desktop.ui.DesktopWindow\nSwingWorker, busy state, errors"];
+   dao [label="bookbridge.dao.LibraryDao\nparameterized row mapping"];
+   tx [label="desktop.dao.JdbcStore<S>\nlock, load, validate, save, commit"];
+   service [label="bookbridge.service.LibraryService\ndomain validation and collections"];
+   model [label="bookbridge.model\nentities, enums and records"];
+   db [label="H2 relational database\nschema.sql / data file",shape=cylinder];
+   ui -> baseui [label="extends"];ui -> dao [label="worker calls"];dao -> tx [label="extends"];tx -> service [label="isolated service state"];service -> model [label="owns"];dao -> db [label="JDBC rows"];
+  
+}

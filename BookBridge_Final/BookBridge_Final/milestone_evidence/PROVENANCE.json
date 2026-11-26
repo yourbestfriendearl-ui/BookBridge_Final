@@ -1,0 +1,17 @@
+[
+  {
+    "file": "BookBridge_TSA1_Submission(1).zip",
+    "sha256": "0e7b14f8842021e15a1d81578e0b6a59bfd6f840917022d738115b34f98cd663",
+    "provenance": "supplied archive, unchanged"
+  },
+  {
+    "file": "BookBridge_TSA2_DW21_Submission.zip",
+    "sha256": "d38c0c803fc1a4b166a30e5ed74a30e181440d5101e8321beba36e1e1f52a49a",
+    "provenance": "supplied archive, unchanged"
+  },
+  {
+    "file": "BookBridge_TSA3_DW21_Submission (1).zip",
+    "sha256": "a7a5d27373310bb2efeb788fb17d279f02f4038cccdadf81a4bba9b8918e39a9",
+    "provenance": "supplied archive, unchanged"
+  }
+]

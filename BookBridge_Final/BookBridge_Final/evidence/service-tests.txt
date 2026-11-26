@@ -1,0 +1,47 @@
+PASS | B01 actual TSA2 duration and fee policies
+  recovered: ISBN B1 already exists. Keep one catalog copy per ISBN.
+  recovered: Member S1 already exists. Use another ID.
+PASS | B02 duplicate book and member unchanged
+  recovered: ISBN B1 is CHECKED_OUT. Reserve it, or process its waiting reservation.
+PASS | B03 issue and unavailable rejection
+  recovered: GUEST may borrow for at most 7 days.
+PASS | B04 loan-day boundary rejection
+  recovered: Member S1 has reached the 2-loan limit. Return a book first.
+PASS | B05 active loan limit
+  recovered: No active loan L1. Check the ID or loan history.
+PASS | B06 repeated return rejected with history preserved
+PASS | B07 reservation FIFO after return
+  recovered: GUEST may borrow for at most 7 days.
+PASS | B08 failed queue handoff preserves head
+PASS | B09 cancel last reservation releases reserved book
+PASS | B10 cancel while checked out preserves loan
+  recovered: Reservation not found. Refresh the queue.
+PASS | B11 empty queue and missing entities
+  recovered: This member already has a pending reservation for B1.
+  recovered: This member already holds the book.
+PASS | B12 duplicate reservation and self-reservation
+PASS | B13 overdue fine freezes on return
+  recovered: Keep books referenced by circulation history. Only unused catalog entries can be deleted.
+  recovered: Keep members referenced by circulation history. Only unused members can be deleted.
+  recovered: Return active loans and cancel reservations before changing membership type.
+PASS | B14 catalog member update and protected deletion
+PASS | B15 delete unused records
+PASS | B16 search filters and stable loan sort
+  CirculationSummary[availableBooks=5, checkedOutBooks=1, reservedBooks=0, activeLoans=1, pendingReservations=1, activeLoansByType={STUDENT=0, FACULTY=1, GUEST=0}, totalEstimatedFines=0.00]
+PASS | B17 aggregate totals
+  recovered: null
+  recovered: null
+PASS | B18 defensive immutable snapshot
+PASS | B19 restore preserves state and sequence
+PASS | B20 quote-like text stored as literal domain data
+  recovered: key cannot be blank.
+  recovered: A return cannot precede its issue date.
+PASS | B21 invalid dates and blank input recover
+  recovered: Loan ID L1 has already been used.
+PASS | B22 loan IDs cannot be reused after return
+PASS | B23 TSA2 unavailable-before-duration assessment and all-outcome quote
+  recovered: normalized key cannot be blank.
+  recovered: Requested days must be 1-30.
+PASS | B24 normalized blank keys and global day range rejected
+TOTAL: 24 passed, 0 failed
+EXIT=0
